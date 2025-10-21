@@ -114,24 +114,7 @@ def send_request(
     with requests.Session() as session:
         # Start at one to have a non-zero multiplier for the sleep
         for i in range(1, n_retries + 1):
-            try:
-                if request_method == 'get':
-                    response = session.get(url, params=data)
-                elif request_method == 'delete':
-                    response = session.delete(url, params=data)
-                elif request_method == 'post':
-                    response = session.post(url, data=data, files=files)
-                else:
-                    raise NotImplementedError()
-                break
-            except (
-                    requests.exceptions.ConnectionError,
-                    requests.exceptions.SSLError,
-            ) as e:
-                if i == n_retries:
-                    raise e
-                else:
-                    time.sleep(0.1 * i)
+            pass
     if response is None:
         raise ValueError('This should never happen!')
     return response
